@@ -8,9 +8,9 @@
   --text: #ffffff;
   --text-sub: #b3b3b3;
   --text-muted: #7c7c7c;
-  --green: #1ed760;
-  --green-hover: #1fdf64;
-  --green-dark: #169c46;
+  --green: #38bdf8;
+  --green-hover: #7dd3fc;
+  --green-dark: #0284c7;
   --sans: "CircularSp", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -194,8 +194,8 @@ button { font-family: inherit; }
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
-.g-green { background: linear-gradient(135deg, #1ed760 0%, #0b5d2a 100%); }
-.g-emerald { background: linear-gradient(135deg, #10b981 0%, #064e3b 100%); }
+.g-green { background: linear-gradient(135deg, #38bdf8 0%, #0369a1 100%); }
+.g-emerald { background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%); }
 .g-cyan { background: linear-gradient(135deg, #22d3ee 0%, #0c4a6e 100%); }
 .g-blue { background: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%); }
 .g-indigo { background: linear-gradient(135deg, #6366f1 0%, #312e81 100%); }
@@ -203,7 +203,7 @@ button { font-family: inherit; }
 .g-red { background: linear-gradient(135deg, #f43f5e 0%, #881337 100%); }
 .g-orange { background: linear-gradient(135deg, #fb923c 0%, #7c2d12 100%); }
 .g-amber { background: linear-gradient(135deg, #fbbf24 0%, #78350f 100%); }
-.g-teal { background: linear-gradient(135deg, #2dd4bf 0%, #115e59 100%); }
+.g-teal { background: linear-gradient(135deg, #0ea5e9 0%, #0c4a6e 100%); }
 .g-slate { background: linear-gradient(135deg, #64748b 0%, #1e293b 100%); }
 
 /* Main Scrollable Stage */
@@ -313,7 +313,7 @@ button { font-family: inherit; }
 .hero {
   margin-top: -64px;
   padding: 106px 28px 28px;
-  background: linear-gradient(180deg, #1b6a48 0%, #123e2b 52%, #121212 100%);
+  background: linear-gradient(180deg, #1d4f91 0%, #0f2b52 52%, #121212 100%);
 }
 .verified-row {
   display: inline-flex;
@@ -327,7 +327,7 @@ button { font-family: inherit; }
   width: 22px;
   height: 22px;
   display: inline-flex;
-  fill: #3d91f4;
+  fill: #60a5fa;
 }
 .hero-title {
   margin: 0 0 12px;
@@ -558,8 +558,8 @@ button { font-family: inherit; }
   user-select: none;
 }
 .track-row:hover { background: rgba(255, 255, 255, 0.1); }
-.track-row.selected { background: rgba(30, 215, 96, 0.12); }
-.track-row.selected:hover { background: rgba(30, 215, 96, 0.18); }
+.track-row.selected { background: rgba(56, 189, 248, 0.14); }
+.track-row.selected:hover { background: rgba(56, 189, 248, 0.22); }
 
 .tr-idx {
   font-family: var(--mono);
