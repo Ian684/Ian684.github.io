@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ian684 — RISC-V, FPGA Acceleration &amp; Offline Systems Portfolio</title>
-  <meta name="description" content="Portfolio of Ian684: Fault-V RISC-V AI SoC (SKY130 pre-tapeout), fpga-flow 31-tool zero-dependency EDA suite, Rust/Python offline developer tools, AI security, and Edge AI.">
+  <title>Ian684 — RISC-V, FPGA Acceleration &amp; Offline Systems</title>
+  <meta name="description" content="Spotify-inspired dark portfolio of Ian684: Fault-V RISC-V AI SoC (SKY130 pre-tapeout), fpga-flow 31-tool zero-dependency EDA suite, Rust/Python offline developer tools, AI security, and Edge AI.">
   <meta property="og:title" content="Ian684 — Hardware &amp; Systems Portfolio">
   <meta property="og:description" content="Fault-V RISC-V AI SoC · fpga-flow (31 standalone EDA tools) · token-autopsy · Confsequence · LogRation · AI Security · Online Judge Research.">
   <meta property="og:type" content="website">
@@ -12,263 +12,350 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Ian684</span>
-      </a>
-      <nav class="nav" aria-label="Primary navigation">
-        <a href="#fault-v" data-i18n="nav_flagship">Fault-V</a>
-        <a href="#fpga-flow" data-i18n="nav_tools">31 Tools</a>
-        <a href="#projects" data-i18n="nav_projects">Projects</a>
-        <a href="#tracks" data-i18n="nav_tracks">Tracks</a>
-        <button id="langToggle" class="lang-btn" type="button" aria-label="Toggle language">繁中</button>
-      </nav>
-    </div>
-  </header>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Library navigation">
+      <div class="panel nav-panel">
+        <a class="side-link active" href="#home" data-scroll="#home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 3.247a1 1 0 0 0-1 0L4 7.577V20h4.5v-6a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v6H20V7.577l-7.5-4.33z"/></svg>
+          <span data-i18n="side_home">Home</span>
+        </a>
+        <button class="side-link side-btn" id="focusSearchBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.533 1.27893C5.35215 1.27893 1.12598 5.41887 1.12598 10.5579C1.12598 15.697 5.35215 19.8369 10.533 19.8369C12.767 19.8369 14.8235 19.0671 16.4402 17.7794L20.7929 22.132C21.1834 22.5226 21.8166 22.5226 22.2071 22.132C22.5976 21.7415 22.5976 21.1083 22.2071 20.7178L17.8634 16.3741C19.1616 14.7849 19.94 12.7634 19.94 10.5579C19.94 5.41887 15.7138 1.27893 10.533 1.27893ZM3.12598 10.5579C3.12598 6.55226 6.42768 3.27893 10.533 3.27893C14.6383 3.27893 17.94 6.55226 17.94 10.5579C17.94 14.5636 14.6383 17.8369 10.533 17.8369C6.42768 17.8369 3.12598 14.5636 3.12598 10.5579Z"/></svg>
+          <span data-i18n="side_search">Search</span>
+        </button>
+      </div>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow" data-i18n="hero_eyebrow">Taiwan · Verilog · Python · Rust</div>
-          <h1>
-            <span data-i18n="hero_title_1">RISC-V SoCs,</span><br>
-            <span class="accent" data-i18n="hero_title_2">FPGA Acceleration</span><br>
-            <span data-i18n="hero_title_3">&amp; Offline Systems</span>
-          </h1>
-          <p class="hero-sub" data-i18n="hero_sub">
-            I design quantized AI hardware accelerators, zero-dependency EDA toolchains, and local-first developer tools built around reproducible evidence and counterexamples.
+      <div class="panel library-panel">
+        <div class="library-head">
+          <div class="library-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 22a1 1 0 0 1-1-1V3a1 1 0 0 1 2 0v18a1 1 0 0 1-1 1zM15.5 2.134A1 1 0 0 0 14 3v18a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V6.464a1 1 0 0 0-.5-.866l-6-3.464zM9 2a1 1 0 0 0-1 1v18a1 1 0 1 0 2 0V3a1 1 0 0 0-1-1z"/></svg>
+            <span data-i18n="lib_title">Your Library</span>
+          </div>
+          <span class="lib-count">71</span>
+        </div>
+
+        <div class="lib-list" id="libraryList">
+          <button class="lib-item" data-profile="p0-core" type="button">
+            <span class="cover cover-sm g-green">P0</span>
+            <span class="lib-meta">
+              <strong>p0-core</strong>
+              <span>Profile · 4 tools</span>
+            </span>
+          </button>
+          <button class="lib-item" data-profile="dse" type="button">
+            <span class="cover cover-sm g-cyan">DS</span>
+            <span class="lib-meta">
+              <strong>dse</strong>
+              <span>Profile · 6 tools</span>
+            </span>
+          </button>
+          <button class="lib-item" data-profile="rtl-audit" type="button">
+            <span class="cover cover-sm g-red">AU</span>
+            <span class="lib-meta">
+              <strong>rtl-audit</strong>
+              <span>Profile · 5 tools</span>
+            </span>
+          </button>
+          <button class="lib-item" data-profile="verify" type="button">
+            <span class="cover cover-sm g-purple">VF</span>
+            <span class="lib-meta">
+              <strong>verify</strong>
+              <span>Profile · 4 tools</span>
+            </span>
+          </button>
+          <button class="lib-item" data-profile="ppa" type="button">
+            <span class="cover cover-sm g-amber">PP</span>
+            <span class="lib-meta">
+              <strong>ppa</strong>
+              <span>Profile · 6 tools</span>
+            </span>
+          </button>
+          <button class="lib-item" data-profile="release" type="button">
+            <span class="cover cover-sm g-teal">RL</span>
+            <span class="lib-meta">
+              <strong>release</strong>
+              <span>Profile · 4 tools</span>
+            </span>
+          </button>
+          <button class="lib-item" data-profile="full" type="button">
+            <span class="cover cover-sm g-indigo">18</span>
+            <span class="lib-meta">
+              <strong>full (new)</strong>
+              <span>Profile · 18 tools</span>
+            </span>
+          </button>
+          <button class="lib-item active" data-profile="all" type="button">
+            <span class="cover cover-sm g-emerald">31</span>
+            <span class="lib-meta">
+              <strong>with-existing</strong>
+              <span>All · 31 tools</span>
+            </span>
+          </button>
+          <div class="lib-divider"></div>
+          <a class="lib-item" href="#fault-v">
+            <span class="cover cover-sm g-orange">FV</span>
+            <span class="lib-meta">
+              <strong>fault-v</strong>
+              <span>SoC · SKY130</span>
+            </span>
+          </a>
+          <a class="lib-item" href="#projects">
+            <span class="cover cover-sm g-blue">PR</span>
+            <span class="lib-meta">
+              <strong data-i18n="lib_projects">Featured</strong>
+              <span>9 projects</span>
+            </span>
+          </a>
+          <a class="lib-item" href="#tracks">
+            <span class="cover cover-sm g-slate">MX</span>
+            <span class="lib-meta">
+              <strong data-i18n="lib_more">More Tracks</strong>
+              <span>18 repos</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Scrollable Stage -->
+    <main class="main-stage" id="home">
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <a class="circle-btn" href="#home" aria-label="Back to top" title="Home">
+            <svg viewBox="0 0 24 24"><path d="M15.957 2.793a1 1 0 0 1 0 1.414L8.164 12l7.793 7.793a1 1 0 1 1-1.414 1.414L5.336 12l9.207-9.207a1 1 0 0 1 1.414 0z"/></svg>
+          </a>
+          <div class="search-pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.533 1.27893C5.35215 1.27893 1.12598 5.41887 1.12598 10.5579C1.12598 15.697 5.35215 19.8369 10.533 19.8369C12.767 19.8369 14.8235 19.0671 16.4402 17.7794L20.7929 22.132C21.1834 22.5226 21.8166 22.5226 22.2071 22.132C22.5976 21.7415 22.5976 21.1083 22.2071 20.7178L17.8634 16.3741C19.1616 14.7849 19.94 12.7634 19.94 10.5579C19.94 5.41887 15.7138 1.27893 10.533 1.27893ZM3.12598 10.5579C3.12598 6.55226 6.42768 3.27893 10.533 3.27893C14.6383 3.27893 17.94 6.55226 17.94 10.5579C17.94 14.5636 14.6383 17.8369 10.533 17.8369C6.42768 17.8369 3.12598 14.5636 3.12598 10.5579Z"/></svg>
+            <input id="toolSearch" type="search" placeholder="What tool or stage do you want to run?" aria-label="Search 31 FPGA/EDA tools">
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="langToggle" class="pill-btn-outline" type="button">繁中</button>
+          <a class="pill-btn-white" href="https://github.com/Ian684" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </header>
+
+      <!-- Hero (Spotify Artist / Playlist Header) -->
+      <section class="hero">
+        <div class="hero-content">
+          <div class="verified-row">
+            <span class="verified-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M10.814.5a1.658 1.658 0 0 1 2.372 0l2.512 2.572 3.595-.043a1.658 1.658 0 0 1 1.678 1.678l-.043 3.595 2.572 2.512c.667.65.667 1.722 0 2.372l-2.572 2.512.043 3.595a1.658 1.658 0 0 1-1.678 1.678l-3.595-.043-2.512 2.572a1.658 1.658 0 0 1-2.372 0l-2.512-2.572-3.595.043a1.658 1.658 0 0 1-1.678-1.678l.043-3.595L.5 13.186a1.658 1.658 0 0 1 0-2.372l2.572-2.512-.043-3.595a1.658 1.658 0 0 1 1.678-1.678l3.595.043L10.814.5zm6.584 9.12a1 1 0 0 0-1.414-1.413l-6.011 6.01-1.894-1.893a1 1 0 0 0-1.414 1.414l3.308 3.308 7.425-7.425z"/></svg>
+            </span>
+            <span data-i18n="hero_badge">Hardware &amp; Systems Builder · Taiwan</span>
+          </div>
+          <h1 class="hero-title">Ian684</h1>
+          <p class="hero-meta">
+            <span data-i18n="hero_sub">RISC-V AI SoCs · FPGA Acceleration · 31 Zero-Dep EDA Tools · Offline Dev CLIs · AI Security</span>
           </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#fpga-flow" data-i18n="cta_explore">Explore 31 FPGA/EDA Tools</a>
-            <a class="btn btn-secondary" href="https://github.com/Ian684" target="_blank" rel="noopener">GitHub ↗</a>
-            <a class="btn btn-secondary" href="https://github.com/Ian684/fault-v" target="_blank" rel="noopener">Fault-V ↗</a>
-          </div>
-        </div>
-        <div class="hero-card" aria-label="Portfolio overview terminal">
-          <div class="term-dots" aria-hidden="true">
-            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            <span class="term-label">ian684@github</span>
-          </div>
-          <pre class="term-body"><code><span class="c-green">$</span> fpga-flow run --profile with-existing --target pynq-z2
-<span class="c-blue">fpga-flow RUN [xc7z020] — Status: PASS</span>
-  <span class="c-muted">S0</span>  accel-roofline             <span class="c-green">PASS</span>
-  <span class="c-muted">S1</span>  conv-tiler · bitwidth-opt  <span class="c-green">PASS</span>
-  <span class="c-muted">S2</span>  systolic-gen · axi-wrap    <span class="c-green">PASS</span>
-  <span class="c-muted">S3</span>  rst · cdc · fsm · sdc      <span class="c-green">PASS</span>
-  <span class="c-muted">S4</span>  tb-forge · rtl-prove       <span class="c-green">PASS</span>
-  <span class="c-muted">S5</span>  tcl-gen · pipe-cut · ppa   <span class="c-green">PASS</span>
-  <span class="c-muted">S6</span>  ila-digest · bit-manifest  <span class="c-green">PASS</span>
-<span class="c-amber">Total: 31 pass, 0 warn, 0 fail (5.4s)</span></code></pre>
-        </div>
-      </div>
-
-      <div class="container stats-strip">
-        <div class="stat">
-          <div class="stat-val">71</div>
-          <div class="stat-lbl" data-i18n="stat_repos">GitHub Repositories</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val">31</div>
-          <div class="stat-lbl" data-i18n="stat_tools">Standalone FPGA/EDA Tools</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val">21.2×</div>
-          <div class="stat-lbl" data-i18n="stat_dot">INT8 DOT64 Speedup (Fault-V)</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val">5.20×</div>
-          <div class="stat-lbl" data-i18n="stat_cnn">PYNQ-Z2 CNN Speedup</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Flagship Hardware Project -->
-    <section id="fault-v" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="tag tag-cyan" data-i18n="flagship_tag">Flagship Hardware</span>
-          <h2>fault-v — RISC-V AI SoC</h2>
-          <p data-i18n="flagship_desc">
-            A 32-bit RV32I multi-cycle SoC extended with 12 custom quantized neural network instructions, DMA, a DOT4 accelerator, and 36 KiB SRAM — taken from RTL to pre-tapeout SKY130 layout with open-source tooling.
-          </p>
-        </div>
-
-        <div class="faultv-grid">
-          <div class="kpi-card">
-            <div class="kpi-num c-cyan">21.2×</div>
-            <div class="kpi-title" data-i18n="fv_kpi1">INT8 DOT64 Speedup &amp; Energy Reduction</div>
-            <p class="kpi-note" data-i18n="fv_kpi1_n">vs. base RV32I without hardware multiplier</p>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-num c-green">5.20×</div>
-            <div class="kpi-title" data-i18n="fv_kpi2">PYNQ-Z2 Live CNN Inference</div>
-            <p class="kpi-note" data-i18n="fv_kpi2_n">80.77% fewer cycles · 7,596 inferences · 195 stress rounds</p>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-num c-amber">~33 mW</div>
-            <div class="kpi-title" data-i18n="fv_kpi3">Pre-Tapeout Power @ 25 MHz</div>
-            <p class="kpi-note" data-i18n="fv_kpi3_n">SKY130 via LibreLane 3.0.16 / OpenSTA 3.1 / KLayout</p>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-num c-purple">Clean</div>
-            <div class="kpi-title" data-i18n="fv_kpi4">Signoff Checks</div>
-            <p class="kpi-note" data-i18n="fv_kpi4_n">DRC / LVS / antenna / STA / IR-EM clean · H1 layout −3.7% area</p>
-          </div>
-        </div>
-
-        <div class="callout">
-          <strong data-i18n="fv_honest_title">Honest Research Scope:</strong>
-          <span data-i18n="fv_honest_body">TT-only corner signoff; no pad ring, ESD, or DFT; pre-tapeout open-source layout (not foundry-signed or fabricated).</span>
-          <a href="https://github.com/Ian684/fault-v" target="_blank" rel="noopener" class="inline-link" data-i18n="fv_link">View RTL, layouts &amp; releases →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive 31-Tool Explorer -->
-    <section id="fpga-flow" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="tag tag-green" data-i18n="tools_tag">Modular Ecosystem</span>
-          <h2 data-i18n="tools_title">fpga-flow — 31 Standalone FPGA &amp; EDA Tools</h2>
-          <p data-i18n="tools_desc">
-            Every tool is an independent, zero-dependency Python repository (MIT License, CI-tested, unified JSON envelope). Filter by stage, group, or keyword — and click tools to build a custom <code>fpga-flow</code> command.
-          </p>
-        </div>
-
-        <div class="controls">
-          <div class="search-row">
-            <input id="toolSearch" type="search" placeholder="Search tools, e.g. dma, bram, axi, cdc, timing, ila..." aria-label="Search tools">
-            <div class="count-badge" id="resultCount">31 / 31 tools</div>
-          </div>
-
-          <div class="pill-group" role="group" aria-label="Filter by category">
-            <button class="pill active" data-group="all" type="button">All (31)</button>
-            <button class="pill" data-group="new" type="button">Acceleration &amp; Closure (18)</button>
-            <button class="pill" data-group="existing" type="button">Core EDA (13)</button>
-          </div>
-
-          <div class="pill-group" role="group" aria-label="Filter by stage">
-            <button class="pill pill-stage active" data-stage="all" type="button">All Stages</button>
-            <button class="pill pill-stage" data-stage="0" type="button">S0 Roofline</button>
-            <button class="pill pill-stage" data-stage="1" type="button">S1 DSE &amp; Quant</button>
-            <button class="pill pill-stage" data-stage="2" type="button">S2 RTL &amp; SoC</button>
-            <button class="pill pill-stage" data-stage="3" type="button">S3 Audit</button>
-            <button class="pill pill-stage" data-stage="4" type="button">S4 Verify</button>
-            <button class="pill pill-stage" data-stage="5" type="button">S5 Impl &amp; PPA</button>
-            <button class="pill pill-stage" data-stage="6" type="button">S6 Debug &amp; Release</button>
-          </div>
-
-          <div class="preset-row">
-            <span class="preset-label" data-i18n="preset_label">Quick profiles:</span>
-            <button class="chip" data-profile="p0-core" type="button">p0-core</button>
-            <button class="chip" data-profile="dse" type="button">dse</button>
-            <button class="chip" data-profile="rtl-audit" type="button">rtl-audit</button>
-            <button class="chip" data-profile="verify" type="button">verify</button>
-            <button class="chip" data-profile="ppa" type="button">ppa</button>
-            <button class="chip" data-profile="release" type="button">release</button>
-            <button class="chip chip-ghost" id="clearSelection" type="button" data-i18n="clear_btn">Clear</button>
-          </div>
-        </div>
-
-        <div class="cmd-builder" id="cmdBuilder">
-          <div class="cmd-top">
-            <span class="cmd-title" data-i18n="cmd_title">Generated fpga-flow CLI command</span>
-            <span class="cmd-sel" id="selCount">0 selected (showing full profile)</span>
-          </div>
-          <div class="cmd-row">
-            <code id="cmdOutput">python -m fpga_flow run --profile with-existing --target pynq-z2 --html report.html</code>
-            <button id="copyCmd" class="btn-copy" type="button">Copy</button>
-          </div>
-        </div>
-
-        <div class="tool-grid" id="toolGrid" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- Featured Non-FPGA Projects -->
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="tag tag-amber" data-i18n="proj_tag">Featured Work</span>
-          <h2 data-i18n="proj_title">Beyond the 31-Tool Suite</h2>
-          <p data-i18n="proj_desc">
-            Systems, security, Edge AI, and empirical research repositories built with the same local-first, reproducible philosophy.
+          <p class="hero-stats">
+            <strong>71</strong> <span data-i18n="st_repos">repositories</span> ·
+            <strong>31</strong> <span data-i18n="st_tools">standalone EDA tools</span> ·
+            <strong>21.2×</strong> <span data-i18n="st_dot">INT8 DOT64</span> ·
+            <strong>5.20×</strong> <span data-i18n="st_cnn">PYNQ-Z2 CNN</span>
           </p>
         </div>
+      </section>
 
-        <div class="proj-grid">
-          <article class="proj-card">
-            <div class="proj-meta"><span class="lang rust">Rust</span><span class="pill-mini">Apache-2.0</span></div>
-            <h3><a href="https://github.com/Ian684/token-autopsy" target="_blank" rel="noopener">token-autopsy</a></h3>
-            <p data-i18n="p_token">Find where your AI coding agent's tokens went: flame graphs, waste findings, and progress tracking — local, no API key required.</p>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-meta"><span class="lang rust">Rust</span><span class="pill-mini">MIT</span></div>
-            <h3><a href="https://github.com/Ian684/Confsequence" target="_blank" rel="noopener">Confsequence</a></h3>
-            <p data-i18n="p_conf">Trace configuration values to their sources, diff effective changes across Git revisions, and verify counterexamples and repair previews offline.</p>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-meta"><span class="lang py">Python</span><span class="pill-mini">MIT</span></div>
-            <h3><a href="https://github.com/Ian684/LogRation" target="_blank" rel="noopener">LogRation</a></h3>
-            <p data-i18n="p_logration">Offline security telemetry policy optimizer with verifiable replay, counterexamples, and an experimental FPGA accelerator.</p>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-meta"><span class="lang sec">AI Security</span><span class="pill-mini">★ 2</span></div>
-            <h3><a href="https://github.com/Ian684/AI-security-practicing" target="_blank" rel="noopener">AI-security-practicing</a></h3>
-            <p data-i18n="p_aisec">AI security &amp; prompt-injection writeups covering HackAPrompt, Lakera Gandalf, and Agent Breaker challenges with observations and notes.</p>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-meta"><span class="lang py">Python</span><span class="pill-mini">Research</span></div>
-            <h3><a href="https://github.com/Ian684/adaptive-judge-time-limits" target="_blank" rel="noopener">adaptive-judge-time-limits</a></h3>
-            <p data-i18n="p_oj">Workload-aware adaptive time limits for multi-language online judges with runtime benchmarking, calibrated judging, and reproducible evidence.</p>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-meta"><span class="lang web">Edge AI</span><span class="pill-mini">RPi 5</span></div>
-            <h3><a href="https://github.com/Ian684/hamster-monitor" target="_blank" rel="noopener">hamster-monitor</a></h3>
-            <p data-i18n="p_hamster">Raspberry Pi 5 + YOLO11n real-time AI hamster behavior monitoring system with web dashboard.</p>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-meta"><span class="lang web">Interactive</span><span class="pill-mini">FPGA</span></div>
-            <h3><a href="https://github.com/Ian684/AccelScope" target="_blank" rel="noopener">AccelScope</a></h3>
-            <p data-i18n="p_accelscope">Explore FPGA acceleration from C/C++ loops with automatic RTL generation, formal verification, and PnR performance analysis.</p>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-meta"><span class="lang web">Interactive</span><span class="pill-mini">SystemVerilog</span></div>
-            <h3><a href="https://github.com/Ian684/StallMap" target="_blank" rel="noopener">StallMap</a></h3>
-            <p data-i18n="p_stallmap">FPGA streaming pipeline optimizer with automatic FIFO sizing, cycle-accurate backpressure sim, Pareto exploration, and SV generation.</p>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-meta"><span class="lang py">Python</span><span class="pill-mini">CLI</span></div>
-            <h3><a href="https://github.com/Ian684/vcd-diverge" target="_blank" rel="noopener">vcd-diverge</a></h3>
-            <p data-i18n="p_vcd">Dependency-free CLI for comparing digital VCD waveforms and pinpointing the first signal divergence across simulation traces.</p>
-          </article>
-        </div>
+      <!-- Action Strip -->
+      <div class="action-strip">
+        <a class="play-btn-lg" href="#fpga-flow" aria-label="Explore 31 tools" title="Explore 31 tools">
+          <svg viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z"/></svg>
+        </a>
+        <a class="follow-btn" href="https://github.com/Ian684" target="_blank" rel="noopener" data-i18n="btn_follow">Follow on GitHub</a>
+        <a class="ghost-action" href="https://github.com/Ian684/fault-v" target="_blank" rel="noopener">fault-v ↗</a>
+        <a class="ghost-action" href="https://github.com/Ian684/fpga-flow" target="_blank" rel="noopener">fpga-flow ↗</a>
       </div>
-    </section>
 
-    <!-- Other Tracks -->
-    <section id="tracks" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="tag tag-purple" data-i18n="tracks_tag">More Repositories</span>
-          <h2 data-i18n="tracks_title">Additional Domains on GitHub</h2>
+      <!-- Quick-Access 6-Tile Grid (Spotify Home style) -->
+      <section class="content-sec">
+        <h2 class="greeting" data-i18n="quick_title">Jump back in</h2>
+        <div class="quick-grid">
+          <a class="quick-tile" href="https://github.com/Ian684/fault-v" target="_blank" rel="noopener">
+            <span class="cover cover-tile g-orange">FV</span>
+            <span class="qt-name">fault-v</span>
+            <span class="qt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z"/></svg></span>
+          </a>
+          <a class="quick-tile" href="#fpga-flow">
+            <span class="cover cover-tile g-emerald">31</span>
+            <span class="qt-name">fpga-flow</span>
+            <span class="qt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z"/></svg></span>
+          </a>
+          <a class="quick-tile" href="https://github.com/Ian684/token-autopsy" target="_blank" rel="noopener">
+            <span class="cover cover-tile g-red">TA</span>
+            <span class="qt-name">token-autopsy</span>
+            <span class="qt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z"/></svg></span>
+          </a>
+          <a class="quick-tile" href="https://github.com/Ian684/Confsequence" target="_blank" rel="noopener">
+            <span class="cover cover-tile g-amber">CF</span>
+            <span class="qt-name">Confsequence</span>
+            <span class="qt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z"/></svg></span>
+          </a>
+          <a class="quick-tile" href="https://github.com/Ian684/LogRation" target="_blank" rel="noopener">
+            <span class="cover cover-tile g-cyan">LR</span>
+            <span class="qt-name">LogRation</span>
+            <span class="qt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z"/></svg></span>
+          </a>
+          <a class="quick-tile" href="https://github.com/Ian684/AI-security-practicing" target="_blank" rel="noopener">
+            <span class="cover cover-tile g-purple">AI</span>
+            <span class="qt-name">AI-security-practicing</span>
+            <span class="qt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z"/></svg></span>
+          </a>
         </div>
-        <div class="track-grid">
-          <div class="track-card">
-            <h3 data-i18n="t1_title">Offline Reliability &amp; Simulation CLIs</h3>
-            <div class="link-chips">
+      </section>
+
+      <!-- Flagship Highlights (Spotify Popular Tracklist style) -->
+      <section class="content-sec" id="fault-v">
+        <div class="sec-head">
+          <h2 data-i18n="pop_title">Popular · fault-v RISC-V AI SoC</h2>
+          <a class="see-all" href="https://github.com/Ian684/fault-v" target="_blank" rel="noopener" data-i18n="see_repo">View repo ↗</a>
+        </div>
+        <div class="popular-list">
+          <div class="pop-row">
+            <span class="pop-idx">1</span>
+            <span class="cover cover-xs g-cyan">Q8</span>
+            <div class="pop-main">
+              <strong data-i18n="fv_1_t">INT8 DOT64 Custom Instructions</strong>
+              <span data-i18n="fv_1_s">12 quantized-NN extensions vs. base RV32I (no HW multiplier)</span>
+            </div>
+            <span class="pop-metric c-green">21.2×</span>
+          </div>
+          <div class="pop-row">
+            <span class="pop-idx">2</span>
+            <span class="cover cover-xs g-green">Z2</span>
+            <div class="pop-main">
+              <strong data-i18n="fv_2_t">PYNQ-Z2 Live CNN Inference</strong>
+              <span data-i18n="fv_2_s">80.77% fewer cycles · 7,596 inferences · 195 stress-test rounds</span>
+            </div>
+            <span class="pop-metric c-green">5.20×</span>
+          </div>
+          <div class="pop-row">
+            <span class="pop-idx">3</span>
+            <span class="cover cover-xs g-amber">PD</span>
+            <div class="pop-main">
+              <strong data-i18n="fv_3_t">SKY130 Pre-Tapeout Power &amp; Area</strong>
+              <span data-i18n="fv_3_s">LibreLane 3.0.16 / OpenSTA 3.1 / KLayout · H1 −3.7% area</span>
+            </div>
+            <span class="pop-metric">~33 mW</span>
+          </div>
+          <div class="pop-row">
+            <span class="pop-idx">4</span>
+            <span class="cover cover-xs g-purple">OK</span>
+            <div class="pop-main">
+              <strong data-i18n="fv_4_t">Pre-Tapeout Signoff Status</strong>
+              <span data-i18n="fv_4_s">DRC / LVS / antenna / STA / IR-EM clean · TT-only, no pad ring/DFT (not fabricated)</span>
+            </div>
+            <span class="pop-metric">Clean</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive 31-Tool Tracklist -->
+      <section class="content-sec" id="fpga-flow">
+        <div class="sec-head">
+          <div>
+            <h2 data-i18n="tools_title">fpga-flow · 31 Standalone Tools</h2>
+            <p class="sec-sub" data-i18n="tools_sub">Zero-dependency Python repos. Click any row to queue it in the bottom command bar.</p>
+          </div>
+          <span class="result-count" id="resultCount">31 / 31 tools</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="chip-row" role="group" aria-label="Filter by category">
+            <button class="filter-chip active" data-group="all" type="button">All (31)</button>
+            <button class="filter-chip" data-group="new" type="button">Acceleration (18)</button>
+            <button class="filter-chip" data-group="existing" type="button">Core EDA (13)</button>
+          </div>
+          <div class="chip-row" role="group" aria-label="Filter by stage">
+            <button class="filter-chip stage-chip active" data-stage="all" type="button">All Stages</button>
+            <button class="filter-chip stage-chip" data-stage="0" type="button">S0</button>
+            <button class="filter-chip stage-chip" data-stage="1" type="button">S1</button>
+            <button class="filter-chip stage-chip" data-stage="2" type="button">S2</button>
+            <button class="filter-chip stage-chip" data-stage="3" type="button">S3</button>
+            <button class="filter-chip stage-chip" data-stage="4" type="button">S4</button>
+            <button class="filter-chip stage-chip" data-stage="5" type="button">S5</button>
+            <button class="filter-chip stage-chip" data-stage="6" type="button">S6</button>
+          </div>
+        </div>
+
+        <div class="track-table">
+          <div class="track-header">
+            <span>#</span>
+            <span data-i18n="col_title">Tool</span>
+            <span class="hide-sm" data-i18n="col_cat">Category</span>
+            <span class="hide-md" data-i18n="col_stage">Stage</span>
+            <span class="col-right">GitHub</span>
+          </div>
+          <div id="toolRows" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Card Shelf (Featured Projects) -->
+      <section class="content-sec" id="projects">
+        <div class="sec-head">
+          <h2 data-i18n="proj_title">Made for Systems &amp; Research</h2>
+          <a class="see-all" href="https://github.com/Ian684?tab=repositories" target="_blank" rel="noopener" data-i18n="see_all">Show all ↗</a>
+        </div>
+        <div class="shelf-grid">
+          <a class="album-card" href="https://github.com/Ian684/token-autopsy" target="_blank" rel="noopener">
+            <div class="cover cover-lg g-red"><span>TA</span><span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z"/></svg></span></div>
+            <strong>token-autopsy</strong>
+            <span data-i18n="p_token">Rust · AI agent token flame graphs &amp; waste findings, local &amp; no API key.</span>
+          </a>
+          <a class="album-card" href="https://github.com/Ian684/Confsequence" target="_blank" rel="noopener">
+            <div class="cover cover-lg g-amber"><span>CF</span><span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z"/></svg></span></div>
+            <strong>Confsequence</strong>
+            <span data-i18n="p_conf">Rust · Trace config sources &amp; diff effective changes across Git offline.</span>
+          </a>
+          <a class="album-card" href="https://github.com/Ian684/LogRation" target="_blank" rel="noopener">
+            <div class="cover cover-lg g-cyan"><span>LR</span><span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z"/></svg></span></div>
+            <strong>LogRation</strong>
+            <span data-i18n="p_logration">Python · Security telemetry policy optimizer + experimental FPGA accelerator.</span>
+          </a>
+          <a class="album-card" href="https://github.com/Ian684/AI-security-practicing" target="_blank" rel="noopener">
+            <div class="cover cover-lg g-purple"><span>AI</span><span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z"/></svg></span></div>
+            <strong>AI-security-practicing</strong>
+            <span data-i18n="p_aisec">★ 2 · HackAPrompt, Lakera Gandalf &amp; Agent Breaker writeups.</span>
+          </a>
+          <a class="album-card" href="https://github.com/Ian684/adaptive-judge-time-limits" target="_blank" rel="noopener">
+            <div class="cover cover-lg g-indigo"><span>OJ</span><span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z"/></svg></span></div>
+            <strong>adaptive-judge-time-limits</strong>
+            <span data-i18n="p_oj">Python · Empirical research on adaptive time limits for online judges.</span>
+          </a>
+          <a class="album-card" href="https://github.com/Ian684/hamster-monitor" target="_blank" rel="noopener">
+            <div class="cover cover-lg g-emerald"><span>HM</span><span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z"/></svg></span></div>
+            <strong>hamster-monitor</strong>
+            <span data-i18n="p_hamster">RPi 5 + YOLO11n real-time AI hamster behavior monitoring dashboard.</span>
+          </a>
+          <a class="album-card" href="https://github.com/Ian684/AccelScope" target="_blank" rel="noopener">
+            <div class="cover cover-lg g-teal"><span>AS</span><span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z"/></svg></span></div>
+            <strong>AccelScope</strong>
+            <span data-i18n="p_accelscope">C/C++ loop → FPGA RTL, formal verification &amp; interactive PnR analysis.</span>
+          </a>
+          <a class="album-card" href="https://github.com/Ian684/StallMap" target="_blank" rel="noopener">
+            <div class="cover cover-lg g-blue"><span>SM</span><span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z"/></svg></span></div>
+            <strong>StallMap</strong>
+            <span data-i18n="p_stallmap">Streaming FIFO sizing, backpressure simulation &amp; SystemVerilog gen.</span>
+          </a>
+          <a class="album-card" href="https://github.com/Ian684/vcd-diverge" target="_blank" rel="noopener">
+            <div class="cover cover-lg g-slate"><span>VD</span><span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606z"/></svg></span></div>
+            <strong>vcd-diverge</strong>
+            <span data-i18n="p_vcd">Zero-dep CLI to locate the first diverging signal across VCD traces.</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- More Tracks -->
+      <section class="content-sec" id="tracks">
+        <div class="sec-head">
+          <h2 data-i18n="tracks_title">More Collections</h2>
+        </div>
+        <div class="more-grid">
+          <div class="more-card">
+            <h3 data-i18n="t1_title">Offline Reliability &amp; Simulation</h3>
+            <div class="tag-links">
               <a href="https://github.com/Ian684/recovery-cartographer" target="_blank" rel="noopener">recovery-cartographer</a>
               <a href="https://github.com/Ian684/patch-paradox" target="_blank" rel="noopener">patch-paradox</a>
               <a href="https://github.com/Ian684/last-straw" target="_blank" rel="noopener">last-straw</a>
@@ -278,17 +365,17 @@
               <a href="https://github.com/Ian684/software-evolution-lab" target="_blank" rel="noopener">software-evolution-lab</a>
             </div>
           </div>
-          <div class="track-card">
+          <div class="more-card">
             <h3 data-i18n="t2_title">Security, CTF &amp; Credentials</h3>
-            <div class="link-chips">
+            <div class="tag-links">
               <a href="https://github.com/Ian684/CTF_competition_writeups" target="_blank" rel="noopener">CTF_competition_writeups</a>
               <a href="https://github.com/Ian684/picoctf_writeup" target="_blank" rel="noopener">picoctf_writeup</a>
               <a href="https://github.com/Ian684/Competition-proof-document" target="_blank" rel="noopener">Competition-proof-document</a>
             </div>
           </div>
-          <div class="track-card">
-            <h3 data-i18n="t3_title">Algorithms, Online Judge &amp; CPE / APCS</h3>
-            <div class="link-chips">
+          <div class="more-card">
+            <h3 data-i18n="t3_title">Algorithms, Judge &amp; CPE / APCS</h3>
+            <div class="tag-links">
               <a href="https://github.com/Ian684/algorithm" target="_blank" rel="noopener">algorithm</a>
               <a href="https://github.com/Ian684/pi_oj" target="_blank" rel="noopener">pi_oj</a>
               <a href="https://github.com/Ian684/cpe-monitor" target="_blank" rel="noopener">cpe-monitor</a>
@@ -300,16 +387,46 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div>© 2026 Ian684 · <a href="https://github.com/Ian684" target="_blank" rel="noopener">github.com/Ian684</a> · <a href="https://github.com/Ian684/fpga-flow" target="_blank" rel="noopener">fpga-flow</a></div>
-      <div class="muted" data-i18n="footer_note">Static zero-dependency portfolio hosted on GitHub Pages.</div>
-    </div>
-  </footer>
+      <footer class="stage-footer">
+        <span>© 2026 Ian684 · <a href="https://github.com/Ian684" target="_blank" rel="noopener">github.com/Ian684</a></span>
+        <span data-i18n="footer_note">Zero-dependency static site hosted on GitHub Pages.</span>
+      </footer>
+    </main>
+
+    <!-- Bottom "Now Playing" Command Bar -->
+    <footer class="player-bar" aria-label="fpga-flow command builder">
+      <div class="player-left">
+        <span class="cover cover-sm g-emerald" id="playerCover">31</span>
+        <div class="player-info">
+          <strong id="playerTitle">with-existing</strong>
+          <span id="playerSub">All 31 tools queued</span>
+        </div>
+      </div>
+
+      <div class="player-center">
+        <div class="player-controls">
+          <button id="clearSelection" class="icon-btn" type="button" title="Clear selection" aria-label="Clear selection">
+            <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          </button>
+          <button id="copyCmd" class="play-btn-sm" type="button" title="Copy command" aria-label="Copy fpga-flow command">
+            <svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+          </button>
+          <span class="copy-toast" id="copyToast"></span>
+        </div>
+        <div class="cmd-strip">
+          <code id="cmdOutput">python -m fpga_flow run --profile with-existing --target pynq-z2 --html report.html</code>
+          <div class="progress-rail"><div class="progress-fill" id="progressFill" style="width:100%"></div></div>
+        </div>
+      </div>
+
+      <div class="player-right">
+        <span class="target-pill">xc7z020 · pynq-z2</span>
+        <button id="copyTextBtn" class="pill-btn-outline" type="button" data-i18n="copy_btn">Copy CLI</button>
+      </div>
+    </footer>
+  </div>
 
   <script src="app.js"></script>
 </body>
