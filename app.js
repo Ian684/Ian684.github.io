@@ -87,7 +87,7 @@
       proj_label: "精選作品",
       proj_title: "系統、資安與研究專案",
       proj_desc: "涵蓋 Rust 開發工具、AI 安全、邊緣 AI、Online Judge 研究與互動式 FPGA 分析工具。",
-      see_all: "全部 71 個倉庫 ↗",
+      see_all: "全部 72 個倉庫 ↗",
       p_token: "本地端分析 AI coding agent token 消耗去向：火焰圖、浪費診斷與進度追蹤，免 API key。",
       p_conf: "追蹤設定來源、跨 Git 版本比對實際生效差異，並離線驗證反例與修復預覽。",
       p_logration: "離線資安遙測策略最佳化器，支援可驗證回放、反例分析與實驗性 FPGA 加速器。",
