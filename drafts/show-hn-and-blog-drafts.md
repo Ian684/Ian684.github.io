@@ -21,7 +21,7 @@ Honest caveats: TT-only timing, analytical SRAM power model, no pad ring / ESD /
 
 Repo: https://github.com/Ian684/fault-v
 
-I also built a companion software stack (`fault-v-ecosystem`: OS, AI compiler, simulator, SDK, debugger/IDE) currently held private until an upcoming competition concludes. Happy to answer questions about the custom ISA, SRAM placement, or open-source SKY130 sign-off quirks!
+I also built a companion software stack (`fault-v-ecosystem`: OS, AI compiler, simulator, SDK, debugger/IDE). Happy to answer questions about the custom ISA, SRAM placement, or open-source SKY130 sign-off quirks!
 
 ---
 
