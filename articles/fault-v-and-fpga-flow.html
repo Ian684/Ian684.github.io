@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fault-V &amp; fpga-flow: Open-Source RISC-V AI SoC + 31 Zero-Dep EDA Tools — Ian684</title>
+  <meta name="description" content="Engineering notes on building Fault-V (RV32I + 12 custom quantized-NN instructions on SKY130 and PYNQ-Z2) and splitting an FPGA flow into 31 zero-dependency Python CLIs.">
+  <meta property="og:title" content="Fault-V &amp; fpga-flow — Engineering Deep Dive">
+  <meta property="og:description" content="End-to-end open-source RISC-V AI SoC (5.20× CNN speedup, 21.2× DOT64, SKY130 pre-tapeout) and a modular 31-tool zero-dependency EDA suite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ian684.github.io/articles/fault-v-and-fpga-flow.html">
+  <meta property="og:image" content="https://ian684.github.io/assets/og-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ian684.github.io/assets/og-preview.png">
+  <link rel="canonical" href="https://ian684.github.io/articles/fault-v-and-fpga-flow.html">
+  <link rel="stylesheet" href="../styles.css?v=blue-art-1">
+  <style>
+    .article-wrap { max-width: 820px; margin: 0 auto; padding: 56px 24px 80px; }
+    .article-wrap h1 { font-size: clamp(30px, 4.5vw, 44px); line-height: 1.12; letter-spacing: -0.03em; margin: 10px 0 14px; }
+    .article-wrap h2 { margin-top: 44px; font-size: 24px; letter-spacing: -0.02em; }
+    .article-wrap p, .article-wrap li { color: var(--text-sub); font-size: 16px; line-height: 1.72; }
+    .article-wrap strong { color: var(--text); }
+    .article-wrap pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .article-meta { font-size: 13.5px; color: var(--text-muted); margin-bottom: 24px; }
+    .article-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+    .lang-zh { display: none; }
+    body.zh .lang-en { display: none; }
+    body.zh .lang-zh { display: block; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Ian684</span>
+      </a>
+      <nav class="nav" aria-label="Article navigation">
+        <a href="../index.html">← Portfolio</a>
+        <a href="https://github.com/Ian684/fault-v" target="_blank" rel="noopener">fault-v</a>
+        <a href="https://github.com/Ian684/fpga-flow" target="_blank" rel="noopener">fpga-flow</a>
+        <button id="langToggle" class="pill-outline" type="button">繁中</button>
+        <a class="pill-white" href="https://github.com/Ian684" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <span class="sec-label">Engineering Deep Dive</span>
+
+    <div class="lang-en">
+      <h1>From RTL to SKY130 &amp; Breaking an FPGA Flow into 31 Zero-Dependency CLIs</h1>
+      <div class="article-meta">2026-12 · Ian684 · Hardware / EDA / Verification</div>
+
+      <p>Two closely related questions drove most of my recent hardware work: first, how far can an edge-AI RISC-V SoC be pushed using <strong>only open-source ASIC/FPGA tools</strong>? Second, why do FPGA developers wait through full vendor synthesis runs just to catch simple bugs like unreset registers, pin collisions, or unrealistic Roofline targets?</p>
+
+      <h2>1. Fault-V — RV32I SoC with 12 Quantized-NN Instructions</h2>
+      <p><a href="https://github.com/Ian684/fault-v" target="_blank" rel="noopener">Fault-V</a> is a 32-bit RV32I multi-cycle processor extended with 12 custom instructions for quantized neural networks (INT8/INT4 dot product, saturation, requantization), paired with DMA, a DOT4 accelerator, and 18 × 2 KiB (36 KiB) on-chip SRAM.</p>
+
+      <div class="article-card">
+        <ul>
+          <li><strong>PYNQ-Z2 Live CNN (50 MHz):</strong> <strong>5.20× speedup</strong> (80.77% fewer cycles), verified over 7,596 live inferences, 432,972 numerical checks, and 195 stress rounds.</li>
+          <li><strong>DOT64 Microbenchmark:</strong> 21,708 → 1,022 cycles (<strong>21.2×</strong>) and 28.9 → 1.36 µJ vs. base RV32I without a hardware multiplier.</li>
+          <li><strong>SKY130 Pre-Tapeout Layout (LibreLane 3.0.16 / OpenSTA 3.1 / KLayout):</strong> DRC 0, LVS 0, antenna 0, STA violations 0 across 3 RC corners, IR/EM pass, ~33 mW @ 25 MHz (TT). Revision H1 tightened SRAM channels for −3.7% area.</li>
+          <li><strong>Software Ecosystem (<a href="https://github.com/Ian684/fault-v-ecosystem" target="_blank" rel="noopener">fault-v-ecosystem v1.0.0</a>):</strong> simulator, C SDK, AI compiler with equivalence proofs, cooperative runtime, debugger, and browser workbench (<a href="https://ian684.github.io/fault-v-ecosystem/" target="_blank" rel="noopener">try online demo ↗</a>).</li>
+        </ul>
+      </div>
+
+      <p><strong>Honest scope &amp; limitations:</strong> TT-only timing signoff, analytical SRAM power model, no pad ring / ESD / DFT, and not fabricated or foundry-signed.</p>
+
+      <h2>2. fpga-flow — 31 Standalone, Zero-Dependency EDA CLIs</h2>
+      <p>Instead of building a monolithic framework that demands heavyweight dependencies, <a href="https://github.com/Ian684/fpga-flow" target="_blank" rel="noopener">fpga-flow</a> composes 31 standalone MIT-licensed Python 3.10+ standard-library CLIs across stages S0 (feasibility) through S6 (debug &amp; release).</p>
+      <p>Every tool shares two core habits: deterministic <code>schema_version: "1.0"</code> JSON output for CI pipelines, and <strong>counterexample-first diagnostics</strong> that return the smallest failing case or trace instead of just a score.</p>
+
+      <pre><code>git clone https://github.com/Ian684/fpga-flow.git &amp;&amp; cd fpga-flow
+python -m fpga_flow setup --profile p0-core
+python -m fpga_flow run --profile p0-core --target pynq-z2 --html report.html</code></pre>
+
+      <p>Companion interactive tools include <a href="https://github.com/Ian684/AccelScope" target="_blank" rel="noopener">AccelScope</a> (C/C++ loops → RTL &amp; PnR exploration), <a href="https://github.com/Ian684/StallMap" target="_blank" rel="noopener">StallMap</a> (streaming FIFO sizing &amp; backpressure simulation), and <a href="https://github.com/Ian684/vcd-diverge" target="_blank" rel="noopener">vcd-diverge</a> (first-divergence VCD diff CLI).</p>
+
+      <h2>Feedback &amp; Discussion</h2>
+      <p>Discussions and structured issue templates are enabled on both <a href="https://github.com/Ian684/fault-v/discussions" target="_blank" rel="noopener">fault-v Discussions</a> and <a href="https://github.com/Ian684/fpga-flow/discussions" target="_blank" rel="noopener">fpga-flow Discussions</a>. Feedback on real-world Verilog/XDC edge cases, board Roofline calibration, or custom ISA tradeoffs is welcome.</p>
+    </div>
+
+    <div class="lang-zh">
+      <h1>從 RTL 到 SKY130：以及如何把 FPGA 流程拆成 31 套零依賴 CLI</h1>
+      <div class="article-meta">2026-12 · Ian684 · 硬體設計 / EDA / 驗證</div>
+
+      <p>最近大部分硬體工作都圍繞著兩個問題：第一，<strong>完全只靠開源 ASIC / FPGA 工具鏈</strong>，一顆邊緣 AI RISC-V SoC 能做到什麼程度？第二，為什麼 FPGA 開發者常常得等整輪合成／佈局跑完，才發現未重置暫存器、腳位衝突或不切實際的 Roofline 目標？</p>
+
+      <h2>1. Fault-V — 擴充 12 條量化神經網路指令的 RV32I SoC</h2>
+      <p><a href="https://github.com/Ian684/fault-v" target="_blank" rel="noopener">Fault-V</a> 是一顆 32 位元 RV32I 多週期處理器，擴充 12 條面向量化神經網路的自訂指令（INT8/INT4 內積、飽和運算、再量化），整合 DMA、DOT4 加速器與 18 顆 2 KiB（共 36 KiB）片上 SRAM。</p>
+
+      <div class="article-card">
+        <ul>
+          <li><strong>PYNQ-Z2 實板 CNN（50 MHz）：</strong><strong>5.20× 加速</strong>（運算週期減少 80.77%），完成 7,596 次實板推論、432,972 項數值比對與 195 輪連續壓測。</li>
+          <li><strong>DOT64 微基準測試：</strong>21,708 → 1,022 cycles（<strong>21.2×</strong>），能耗 28.9 → 1.36 µJ（相較無硬體乘法器之基礎 RV32I）。</li>
+          <li><strong>SKY130 投片前版圖（LibreLane 3.0.16 / OpenSTA 3.1 / KLayout）：</strong>DRC 0、LVS 0、antenna 0、三個 RC corner 下 STA 違規 0、IR/EM 通過，25 MHz（TT）約 33 mW；H1 版次縮緊 SRAM 通道讓面積減少 3.7%。</li>
+          <li><strong>配套軟體生態系（<a href="https://github.com/Ian684/fault-v-ecosystem" target="_blank" rel="noopener">fault-v-ecosystem v1.0.0</a>）：</strong>涵蓋模擬器、C SDK、可證明等價性的 AI 編譯器、協作執行期、除錯器與網頁工作台（<a href="https://ian684.github.io/fault-v-ecosystem/" target="_blank" rel="noopener">瀏覽器線上體驗 ↗</a>）。</li>
+        </ul>
+      </div>
+
+      <p><strong>研究範圍與限制：</strong>目前僅 TT corner 簽核、SRAM 為分析式功耗模型，不含 pad ring / ESD / DFT，尚未經晶圓廠簽核或實際投片製造。</p>
+
+      <h2>2. fpga-flow — 31 套獨立、零依賴的 EDA CLI</h2>
+      <p><a href="https://github.com/Ian684/fpga-flow" target="_blank" rel="noopener">fpga-flow</a> 沒有做一套綁死大量套件的巨型框架，而是把流程 S0（可行性）到 S6（除錯與發布）拆成 31 套 MIT 授權、僅依賴 Python 3.10+ 標準函式庫的獨立工具。</p>
+      <p>每套工具都遵守兩個原則：輸出可重現的 <code>schema_version: "1.0"</code> JSON 方便串接 CI，並採<strong>反例優先診斷</strong>，直接給出最小失敗輸入或訊號追蹤。</p>
+
+      <pre><code>git clone https://github.com/Ian684/fpga-flow.git &amp;&amp; cd fpga-flow
+python -m fpga_flow setup --profile p0-core
+python -m fpga_flow run --profile p0-core --target pynq-z2 --html report.html</code></pre>
+
+      <p>配套的互動式與波形工具包含 <a href="https://github.com/Ian684/AccelScope" target="_blank" rel="noopener">AccelScope</a>（C/C++ 迴圈到 RTL 與 PnR 探索）、<a href="https://github.com/Ian684/StallMap" target="_blank" rel="noopener">StallMap</a>（串流 FIFO 規劃與背壓模擬）以及 <a href="https://github.com/Ian684/vcd-diverge" target="_blank" rel="noopener">vcd-diverge</a>（VCD 波形首分歧比對）。</p>
+
+      <h2>歡迎交流與回饋</h2>
+      <p><a href="https://github.com/Ian684/fault-v/discussions" target="_blank" rel="noopener">fault-v Discussions</a> 與 <a href="https://github.com/Ian684/fpga-flow/discussions" target="_blank" rel="noopener">fpga-flow Discussions</a> 皆已開啟並附上結構化 Issue 範本。歡迎分享真實 Verilog/XDC 邊界案例、不同開發板 Roofline 校準經驗或自訂指令集的設計權衡。</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Ian684 · <a href="../index.html">ian684.github.io</a> · <a href="https://github.com/Ian684" target="_blank" rel="noopener">github.com/Ian684</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById("langToggle");
+    btn.addEventListener("click", () => {
+      const zh = document.body.classList.toggle("zh");
+      btn.textContent = zh ? "EN" : "繁中";
+      document.documentElement.lang = zh ? "zh-Hant" : "en";
+    });
+  </script>
+</body>
+</html>
