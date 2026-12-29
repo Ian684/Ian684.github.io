@@ -100,7 +100,7 @@
       more_label: "更多倉庫",
       more_title: "其他 GitHub 主題領域",
       t1_title: "離線可靠性與模擬 CLI 工具",
-      t2_title: "資安、CTF 與競賽證明",
+      t2_title: "資安與 CTF 題解",
       t3_title: "演算法、Judge 與 CPE / APCS",
       footer_note: "純靜態零依賴作品集，部署於 GitHub Pages。"
     }
