@@ -47,3 +47,22 @@ python -m fpga_flow run --profile p0-core --target pynq-z2 --html report.html
 - Which stage (`S0` feasibility through `S6` release manifest) feels most painful in your own flow?
 
 Repo: https://github.com/Ian684/fpga-flow
+
+---
+
+## 3. Show HN / r/FPGA Draft — `fpga-hil` (PYNQ-Z2 & PYNQ-ZU HIL Runner & DMA Fuzzer)
+
+**Title:**
+`Show HN: fpga-hil – zero-dependency Rust CLI for PYNQ-Z2/ZU HIL, DMA hang fuzzing, and bisect`
+
+**Body:**
+I built `fpga-hil` to replace ad-hoc Jupyter notebooks and manual `scp`/checksum scripts when testing FPGA designs targeting **PYNQ-Z2** (Zynq-7020, 32-bit DMA) and **PYNQ-ZU** (XCZU5EG, 64-bit DMA).
+
+It splits into a single zero-dependency Rust CLI (`std` only) and a zero-dependency Python daemon (`agent/fpga_hild.py`):
+- **Chunked binary `/upload` + SHA-256 verification** (with optional Bearer token auth for lab LANs)
+- **Board-aware AXI DMA boundary fuzzer (`fuzz-dma`)**: tests unaligned lengths/offsets, 4 KiB crossings, stalls, `TLAST` gaps, and cache-coherency cases, shrinks the failing trigger, optionally attaches `ila-digest` JSON, and emits a standalone runnable Python repro script
+- **PPA + `bisect` + SVG dashboard**: merges `sta-digest` (`WNS`/`TNS`/`Fmax`), `util-budget` (`LUT`/`FF`/`BRAM`/`DSP`), and `pwr-budget` (`mW`) reports into a JSONL ledger, binary-searches the first bad commit, and renders a self-contained dark-mode HTML dashboard with inline SVG trend charts and Z2 vs ZU filters
+
+Pre-built binaries for Linux (`x86_64`), macOS (`arm64`), and Windows (`x86_64`) plus mock mode (`--mock --fault-mode cross4k|tlast|cache`) let you try the full flow without any dependencies.
+
+Repo: https://github.com/Ian684/fpga-hil
